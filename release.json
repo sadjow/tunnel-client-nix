@@ -1,23 +1,23 @@
 {
-  "version": "0.0.21",
+  "version": "0.0.22",
   "hashes": {
     "tunnel-client": {
-      "darwin-arm64": "sha256-NTpTXSUT9Zn5/niXYG6JsySGEUU7MCA+vd+25i/U9Ys=",
-      "linux-arm64": "sha256-eKUgLgc3GZIIoMPo98EjgFY0VGsKWHuDMDuXO39WrKY=",
-      "darwin-amd64": "sha256-Sv9T+5AzdLgyhGV8Oc+UDny5z+v7ey64wuhdqUxYN3A=",
-      "linux-amd64": "sha256-npGlOeOuHENtSZ8hah11FLPIbMd3kDL0GyoFgh10sDo="
+      "darwin-arm64": "sha256-hVQds5Eg+UIDkD7oHf/JQdJrHSazEGxMByHx4dRPLWo=",
+      "linux-arm64": "sha256-zCpXeCL/lJbOyn5OHUFPbiF/Sju9Pi4KEHc7VlbyFmE=",
+      "darwin-amd64": "sha256-IqOYjPX23VHRIqZ3+tyVtiglauF2vlCJGWhcoTSTCwI=",
+      "linux-amd64": "sha256-ZwVheQWgB8OYXpeDPYCdRRd3rWKI1k1fy8CCldtkT2A="
     },
     "tunnel-client-runtime": {
-      "darwin-arm64": "sha256-+41VUjLtL5NWR+z7CgH9ggfw9amAqrRAB+uRe+t0gu0=",
-      "linux-arm64": "sha256-Fkt1fuDAOJUI5uF+EpsAgPdzPYsxCOC9HX/jHgEBb5c=",
-      "darwin-amd64": "sha256-jPHT9KvnmfrGEyybYnou1aayWHIbMJNZdIMH1X70H+w=",
-      "linux-amd64": "sha256-+lMYK3Zq6s62Uthq7ikcSNr3uQtdc1htujcPTBgBMl4="
+      "darwin-arm64": "sha256-T947/fYYR0n1YzaZ955eYwS2hFmq0Zuul/NQ9ijt3o8=",
+      "linux-arm64": "sha256-lGuHafwbmOXjDnAcI7uM+6W1tGwgtfzOmPQKchmqY+w=",
+      "darwin-amd64": "sha256-b2mvZArWO2MmwhU4HbrfO69t3FVmVQSvE/oV/zzVsl4=",
+      "linux-amd64": "sha256-QWCqEXMROclAO3H6kLxKkvloC4WvE9jWXlfe3GjJSsU="
     },
     "tunnel-client-runtime-cloudflared": {
-      "darwin-arm64": "sha256-4xJu2z889Ng3belqZ3FhyOV2A23RVNvXzE4xc5Ktw6o=",
-      "linux-arm64": "sha256-Llt4//p4SZMhsHEfzKoH4FBAkhXFamkcZ0uR9oll7ZM=",
-      "darwin-amd64": "sha256-BGwGYdBaiRaBooG8HrE6NnNx1Bt+LteTwW5Ovnr1Rcs=",
-      "linux-amd64": "sha256-Sue3xb++Lt6sCx9o61nMxNaZWj43j2b3TaogK9L1ypM="
+      "darwin-arm64": "sha256-MoEqLkRJaFU9EYlkhh92YExPd4OdRAlXBEyVK0tvr94=",
+      "linux-arm64": "sha256-n0pZAgKrYYs54xI8PbezdBBuKmOjgPV9U5vgDja2+kc=",
+      "darwin-amd64": "sha256-YtzesTfh3yOxBcBMmgWL5B2YS1X9k7rRay6fwvvzcKg=",
+      "linux-amd64": "sha256-yLSbM4rPdxz1SjGpT+w+lTipdR98opJIAKY1PdaPE9Y="
     }
   }
 }
