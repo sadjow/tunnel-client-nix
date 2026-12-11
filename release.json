@@ -1,23 +1,23 @@
 {
-  "version": "0.0.22",
+  "version": "0.0.23",
   "hashes": {
     "tunnel-client": {
-      "darwin-arm64": "sha256-hVQds5Eg+UIDkD7oHf/JQdJrHSazEGxMByHx4dRPLWo=",
-      "linux-arm64": "sha256-zCpXeCL/lJbOyn5OHUFPbiF/Sju9Pi4KEHc7VlbyFmE=",
-      "darwin-amd64": "sha256-IqOYjPX23VHRIqZ3+tyVtiglauF2vlCJGWhcoTSTCwI=",
-      "linux-amd64": "sha256-ZwVheQWgB8OYXpeDPYCdRRd3rWKI1k1fy8CCldtkT2A="
+      "darwin-arm64": "sha256-lF3huu8nhhafYepIfmul2XzqpnX6TUvm+WkI66cCMuc=",
+      "linux-arm64": "sha256-6yYT2Nbbz9tu0bq/nnztsDGkKU6evd7q10tZYhoGeHo=",
+      "darwin-amd64": "sha256-Jt5W2xWbQoxYPind6vX9zimEfEK/nNOy4Fwz/5/fEe4=",
+      "linux-amd64": "sha256-7+yUFcSlZfVp2Ty1NXgkKL9T0OyVZq+7gKNS6FJcGS8="
     },
     "tunnel-client-runtime": {
-      "darwin-arm64": "sha256-T947/fYYR0n1YzaZ955eYwS2hFmq0Zuul/NQ9ijt3o8=",
-      "linux-arm64": "sha256-lGuHafwbmOXjDnAcI7uM+6W1tGwgtfzOmPQKchmqY+w=",
-      "darwin-amd64": "sha256-b2mvZArWO2MmwhU4HbrfO69t3FVmVQSvE/oV/zzVsl4=",
-      "linux-amd64": "sha256-QWCqEXMROclAO3H6kLxKkvloC4WvE9jWXlfe3GjJSsU="
+      "darwin-arm64": "sha256-X7fV50tlXHIj5/QujtPuouNUS+mL//S03dzThI30+HA=",
+      "linux-arm64": "sha256-zi3XtrGjPsCf3W6kSHnthu0f9xcNwk87OsfzETToT/8=",
+      "darwin-amd64": "sha256-8VM43p7DKs92FYYD3U4NapZcSIC3PJbFRyiWXJBFXso=",
+      "linux-amd64": "sha256-AoNYemZuc5Q+bB7PxlDotj6vpXqhvVqHqmYj1TG8jL0="
     },
     "tunnel-client-runtime-cloudflared": {
-      "darwin-arm64": "sha256-MoEqLkRJaFU9EYlkhh92YExPd4OdRAlXBEyVK0tvr94=",
-      "linux-arm64": "sha256-n0pZAgKrYYs54xI8PbezdBBuKmOjgPV9U5vgDja2+kc=",
-      "darwin-amd64": "sha256-YtzesTfh3yOxBcBMmgWL5B2YS1X9k7rRay6fwvvzcKg=",
-      "linux-amd64": "sha256-yLSbM4rPdxz1SjGpT+w+lTipdR98opJIAKY1PdaPE9Y="
+      "darwin-arm64": "sha256-dr3e2LTo53a/8KtSXqjsr9nKu+ZWmnkqmNil2nDGg8M=",
+      "linux-arm64": "sha256-iHPT0nBFb/hzqlbhxJ4z5OdsZJx8ORBKnDClIGnNHy0=",
+      "darwin-amd64": "sha256-qlfYbjlplRunFROzyP3raw+fYn7eiNmoc73IReHjUrk=",
+      "linux-amd64": "sha256-aXdoHacVv2pAXGQp5REKTK/mMlMYs2QvwFjx5Sz9Ig4="
     }
   }
 }
