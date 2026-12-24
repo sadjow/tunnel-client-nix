@@ -37,6 +37,26 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "darwin-amd64"):
             self.manifest()
 
+    def test_unpublished_optional_platform_is_left_out(self):
+        self.platforms["second-system"] = {"asset": "darwin-amd64", "optional": True}
+        self.assertEqual(set(self.manifest()["hashes"]["tunnel-client"]), {"linux-arm64"})
+
+    def test_partly_published_optional_platform_is_rejected(self):
+        self.platforms["second-system"] = {"asset": "darwin-amd64", "optional": True}
+        name = "tunnel-client-v0.0.14-darwin-amd64.zip"
+        checksums = self.checksums
+        self.checksums += "cd" * 32 + "  " + name + "\n"
+        with self.assertRaisesRegex(ValueError, "darwin-amd64"):
+            self.manifest()
+        self.checksums = checksums
+        self.release["assets"].append({"name": name})
+        with self.assertRaisesRegex(ValueError, "darwin-amd64"):
+            self.manifest()
+
+    def test_published_optional_platform_is_included(self):
+        self.platforms["test-system"]["optional"] = True
+        self.assertEqual(set(self.manifest()["hashes"]["tunnel-client"]), {"linux-arm64"})
+
     def test_duplicate_checksums_are_rejected(self):
         self.checksums *= 2
         with self.assertRaisesRegex(ValueError, "one published asset and checksum"):

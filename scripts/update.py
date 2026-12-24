@@ -43,6 +43,9 @@ def checksum_manifest(release, checksums, platforms, variants):
         for platform in platforms.values():
             asset = platform["asset"]
             name = f"{variant}-v{version}-{asset}.zip"
+            if platform.get("optional") and name not in assets and name not in entries:
+                print(f"This release has no {name}", file=sys.stderr)
+                continue
             if name not in assets or len(entries.get(name, [])) != 1:
                 raise ValueError(f"Expected one published asset and checksum for {name}")
             digest = bytes.fromhex(entries[name][0])

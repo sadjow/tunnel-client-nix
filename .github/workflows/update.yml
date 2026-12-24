@@ -32,7 +32,7 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - uses: cachix/install-nix-action@75c75c31ebece974e48ebc36b4ad125bd97bd97b
+      - uses: cachix/install-nix-action@f0447bf06aa65bf41cbcb8dc59be1676534b620c
         with:
           extra_nix_config: |
             experimental-features = nix-command flakes
@@ -69,7 +69,7 @@ jobs:
           cat > "$body" <<EOF
           Updates every package variant to OpenAI tunnel-client $version. All archive hashes were verified against the upstream release checksums.
 
-          The update workflow builds and smoke-tests this exact commit on all four platforms before merging.
+          The update workflow builds and smoke-tests this exact commit on every required platform before merging. Intel macOS is best effort and is checked separately.
 
           Upstream release: https://github.com/openai/tunnel-client/releases/tag/v$version
           EOF

@@ -21,7 +21,10 @@ stdenvNoCC.mkDerivation {
 
   src = fetchurl {
     url = "https://github.com/openai/tunnel-client/releases/download/v${release.version}/${archive}.zip";
-    hash = release.hashes.${variant}.${platform};
+    # The updater leaves out the hash when a release has no Intel macOS archive.
+    hash =
+      release.hashes.${variant}.${platform}
+        or (throw "${variant} ${release.version} has no ${platform} build. Install an earlier version tag instead: https://github.com/sadjow/tunnel-client-nix#intel-macs");
   };
 
   sourceRoot = "source";
