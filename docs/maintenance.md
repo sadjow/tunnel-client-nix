@@ -22,7 +22,7 @@ The install checks cover the original full-client/companion relationship, transf
 
 The unstable Nixpkgs snapshot used by the reference repos rejected `x86_64-darwin` during initial evaluation with the explicit message that Nixpkgs 26.11 dropped support. Use the maintained 26.05 Darwin input for that system. Other platforms continue using unstable; overlay consumers retain control of their own package sets.
 
-Intel macOS is best effort since December 2026: it is marked `optional` in `platforms.json`, and its archives may be missing from a release. Its checks, which use Nix 2.35 because later versions have no Intel installer, must not block updates, tags, or cache writes for the other platforms. Nixpkgs 26.05 gets no security fixes after December 31, 2026, but the installed package contains only upstream's binaries. GitHub plans to retire its Intel runners in August 2027.
+Intel macOS is best effort since December 2026: it is marked `optional` in `platforms.json`, and its archives may be missing from a release. Its checks, which use Nix 2.35 because later versions have no Intel installer, must not block updates, tags, or cache writes for the other platforms. Nixpkgs 26.05 gets no security fixes after December 31, 2026, but the installed package contains only upstream's binaries. Drop Intel macOS by August 2027 at the latest, when GitHub plans to retire its Intel runners, or sooner if OpenAI stops publishing Intel archives.
 
 Do not remove an existing platform merely to make a lock update pass. Distinguish upstream support policy from observed package compatibility and discuss any loss of coverage.
 

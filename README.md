@@ -94,6 +94,7 @@ Intel macOS uses `nixpkgs-26.05-darwin`, because Nixpkgs 26.11 removed that plat
 
 The packages still install on Intel Macs, but they are not officially supported here:
 
+- They will be dropped by August 2027 at the latest, when [GitHub retires its Intel runners](https://github.com/actions/runner-images/issues/13045) and the check below can no longer run. That happens sooner if OpenAI stops publishing Intel builds. Version tags from before then stay available.
 - A daily check builds and tests every variant on an Intel Mac. The badge above shows its latest result. Updates and version tags do not wait for it, and new versions are no longer added to Cachix for Intel Macs.
 - If a release has no Intel archive, the build stops with a message. Install an earlier version tag instead, with `github:sadjow/tunnel-client-nix/v<version>`.
 - Nixpkgs 26.05 gets no security fixes after December 31, 2026. It is only used to unpack the upstream binaries, which do not depend on it once installed.
