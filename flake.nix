@@ -23,6 +23,10 @@
         import (if system == "x86_64-darwin" then nixpkgs-darwin else nixpkgs) {
           inherit system;
           overlays = [ self.overlays.default ];
+          config = lib.optionalAttrs (system == "x86_64-darwin") {
+            # Silence the warning that Nixpkgs 26.05 prints on every evaluation. The README says when support ends.
+            allowDeprecatedx86_64Darwin = true;
+          };
         };
     in
     {

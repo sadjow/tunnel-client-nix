@@ -16,17 +16,19 @@ The full client and cloudflared runtime resolve their companion beside the actua
 
 Upstream runtime variants explicitly disable Cobra's completion command. Only generate completions for variants that expose it. Preserve signed macOS executables and embedded Go metadata by disabling stripping and ELF patching. If a later Linux release becomes dynamically linked, inspect the actual binary and adapt the packaging before claiming it works on NixOS.
 
-The install checks cover the original full-client/companion relationship, transfer to the cloudflared runtime, and the plain-runtime boundary. Native CI covers all declared systems, rather than assuming the platform list implies tested support.
+The install checks cover the original full-client/companion relationship, transfer to the cloudflared runtime, and the plain-runtime boundary. Native CI covers all declared systems, rather than assuming the platform list implies tested support. Intel macOS is covered by its own workflow.
 
 ## Platform lifecycle
 
 The unstable Nixpkgs snapshot used by the reference repos rejected `x86_64-darwin` during initial evaluation with the explicit message that Nixpkgs 26.11 dropped support. Use the maintained 26.05 Darwin input for that system. Other platforms continue using unstable; overlay consumers retain control of their own package sets.
 
-Reassess the Intel input as its upstream maintenance ends. Do not remove an existing platform merely to make a lock update pass. Distinguish upstream support policy from observed package compatibility and discuss any loss of coverage.
+Intel macOS is best effort since December 2026: it is marked `optional` in `platforms.json`, and its archives may be missing from a release. Its checks, which use Nix 2.35 because later versions have no Intel installer, must not block updates, tags, or cache writes for the other platforms. Nixpkgs 26.05 gets no security fixes after December 31, 2026, but the installed package contains only upstream's binaries. Drop Intel macOS by August 2027 at the latest, when GitHub plans to retire its Intel runners, or sooner if OpenAI stops publishing Intel archives.
+
+Do not remove an existing platform merely to make a lock update pass. Distinguish upstream support policy from observed package compatibility and discuss any loss of coverage.
 
 ## Automation invariants
 
-- Obtain the complete desired release manifest before modifying it. Verify downloads against the upstream checksum file. Missing assets or ambiguous checksums fail the update.
+- Obtain the complete desired release manifest before modifying it. Verify downloads against the upstream checksum file. Missing assets or ambiguous checksums fail the update. The one exception is an `optional` platform that is absent from both the assets and the checksums.
 - A version match alone is insufficient: missing or drifted hashes still need reconciliation.
 - Treat discovery errors as failures, not as available updates or successful no-ops.
 - Validate the candidate's exact commit before merging. The bot invokes the reusable matrix explicitly because `GITHUB_TOKEN` PR creation does not trigger normal PR workflows.

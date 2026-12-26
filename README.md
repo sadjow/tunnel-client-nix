@@ -6,8 +6,8 @@ Nix packages for [OpenAI Secure MCP Tunnel](https://github.com/openai/tunnel-cli
 
 - Official release binaries, pinned by SHA-256 and checked against upstream checksums.
 - Full client and both smaller runtime variants.
-- Native CI for Apple Silicon, Intel macOS, ARM64 Linux, and x86_64 Linux.
-- Hourly update PRs, merged only after all four platforms pass.
+- Native CI for Apple Silicon, ARM64 Linux, and x86_64 Linux, plus best-effort [Intel Mac](#intel-macs) checks.
+- Hourly update PRs, merged only after every required platform passes.
 - Optional Cachix publishing after validation.
 - Immutable release tags, moving `latest` and major-version tags, and flake-lock pinning.
 - Flake packages, apps, an overlay, a development shell, and Bash/Fish/Zsh completions for the full client.
@@ -84,9 +84,27 @@ Keep API keys in runtime environment variables or files outside the Nix store. T
 
 ## Platforms and version pinning
 
-The flake provides `aarch64-darwin`, `x86_64-darwin`, `aarch64-linux`, and `x86_64-linux`. Native CI builds and smoke-tests every variant on each platform.
+The flake provides `aarch64-darwin`, `x86_64-darwin`, `aarch64-linux`, and `x86_64-linux`. Native CI builds and smoke-tests every variant on each platform. All except `x86_64-darwin` must pass before a release.
 
 Intel macOS uses `nixpkgs-26.05-darwin`, because Nixpkgs 26.11 removed that platform. The other platforms use `nixpkgs-unstable`. Both inputs are locked. The overlay uses the consuming configuration's package set.
+
+### Intel Macs
+
+[![Intel Mac](https://github.com/sadjow/tunnel-client-nix/actions/workflows/intel-mac.yml/badge.svg)](https://github.com/sadjow/tunnel-client-nix/actions/workflows/intel-mac.yml)
+
+The packages still install on Intel Macs, but they are not officially supported here:
+
+- They will be dropped by August 2027 at the latest, when [GitHub retires its Intel runners](https://github.com/actions/runner-images/issues/13045) and the check below can no longer run. That happens sooner if OpenAI stops publishing Intel builds. Version tags from before then stay available.
+- A daily check builds and tests every variant on an Intel Mac. The badge above shows its latest result. Updates and version tags do not wait for it, and new versions are no longer added to Cachix for Intel Macs.
+- If a release has no Intel archive, the build stops with a message. Install an earlier version tag instead, with `github:sadjow/tunnel-client-nix/v<version>`.
+- Nixpkgs 26.05 gets no security fixes after December 31, 2026. It is only used to unpack the upstream binaries, which do not depend on it once installed.
+- Nix 2.36 and later have no Intel Mac installer. Nix 2.35.6 still does:
+
+  ```sh
+  curl -L https://releases.nixos.org/nix/nix-2.35.6/install | sh
+  ```
+
+### Exact versions
 
 For an exact upstream release:
 
@@ -135,9 +153,9 @@ actionlint
 
 `--check` prints JSON containing `current`, `latest`, and `update_needed`, and succeeds when the check itself succeeds. API and checksum errors return a failure status. The updater compares the entire desired manifest, so it also repairs missing or incorrect hashes for an unchanged version.
 
-An update downloads and verifies every platform archive before replacing `release.json`. The normal command runs local flake checks and restores the previous manifest if a build fails. `--no-build` explicitly defers build validation to another step. Updating package releases does not change the Nixpkgs lock; use `nix flake update` and validate all platforms when refreshing dependencies.
+An update downloads and verifies every published platform archive before replacing `release.json`. Only Intel macOS archives may be missing. The normal command runs local flake checks and restores the previous manifest if a build fails. `--no-build` explicitly defers build validation to another step. Updating package releases does not change the Nixpkgs lock; use `nix flake update` and validate all platforms when refreshing dependencies.
 
-The hourly workflow creates or refreshes one update PR, validates its exact commit through a reusable four-platform workflow, checks that its base has not changed, and merges using a head-commit guard. It explicitly dispatches the main build afterward because pushes made with `GITHUB_TOKEN` do not trigger normal push workflows. Main builds validate, optionally publish to Cachix, then publish tags for the tested commit.
+The hourly workflow creates or refreshes one update PR, validates its exact commit through a reusable multi-platform workflow, checks that its base has not changed, and merges using a head-commit guard. It explicitly dispatches the main build afterward because pushes made with `GITHUB_TOKEN` do not trigger normal push workflows. Main builds validate, optionally publish to Cachix, then publish tags for the tested commit.
 
 The unit tests cover incomplete releases, ambiguous checksums, version validation, and atomic update recovery. Build checks execute `--version` and `--help`, generate the full client's completions, and run each bundled companion's version command. They do not authenticate to OpenAI or establish a live tunnel.
 
